@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Market POS
 
-## Getting Started
+A mobile-first point-of-sale for a fruit & veg market stall. Built with Next.js and Tailwind CSS.
 
-First, run the development server:
+## Features
+
+- **Salad / Fruit / Veg** categories with items sorted A–Z
+- Tap **per-item** products to add instantly
+- Tap **per-lb** or **multibuy** products to enter weight or quantity
+- Running order with total, line list, and **New order**
+- **Ad-hoc** items for one-off sales
+- **Admin** area to add, edit, or delete items and reset to the default price list
+
+Prices are stored in the browser (`localStorage`) so edits persist on your phone.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open on your phone (same Wi‑Fi) or use the dev URL. Best experience: add to Home Screen on iPhone.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push this folder to GitHub
+2. Import the repo at [vercel.com](https://vercel.com)
+3. Deploy (default Next.js settings work)
 
-## Learn More
+## Price formats (admin)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Format | Example |
+|--------|---------|
+| Each | `2.50`, `60p` |
+| Per lb | `2.20/lb`, `90p/lb` |
+| Multibuy | `3 for 2.50`, `4 for 2.50` |
+| Weight deal | `5lb for 2.00` |
