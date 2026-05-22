@@ -16,17 +16,19 @@ export function loadProducts(): Product[] {
   }
 }
 
+const PRODUCTS_UPDATED_EVENT = "brandons-pos-products-updated";
+
 export function saveProducts(products: Product[]): void {
   localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event("brandons-pos-products-updated"));
+    window.dispatchEvent(new Event(PRODUCTS_UPDATED_EVENT));
   }
 }
 
 export function resetProducts(): Product[] {
   localStorage.removeItem(PRODUCTS_KEY);
   if (typeof window !== "undefined") {
-    window.dispatchEvent(new Event("brandons-pos-products-updated"));
+    window.dispatchEvent(new Event(PRODUCTS_UPDATED_EVENT));
   }
   return SEED_PRODUCTS;
 }
