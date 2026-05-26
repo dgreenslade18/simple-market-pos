@@ -1,4 +1,5 @@
 import type { Product } from "./types";
+import { formatWeight } from "./weight";
 
 export function calculateLineTotal(
   product: Product,
@@ -30,46 +31,17 @@ export function orderLineDetail(
     case "each":
       return amount === 1 ? "×1" : `×${amount}`;
     case "per_lb":
-      return `${amount}lb`;
+    case "multibuy_lb":
+      return formatWeight(amount);
     case "multibuy":
       return `${amount} items`;
-    case "multibuy_lb":
-      return `${amount}lb`;
     default:
       return "";
   }
 }
 
-export function amountPrompt(product: Product): {
-  title: string;
-  label: string;
-  inputMode: "decimal" | "numeric";
-  step: string;
-} {
-  switch (product.pricingType) {
-    case "per_lb":
-    case "multibuy_lb":
-      return {
-        title: product.name,
-        label: "Weight (lbs)",
-        inputMode: "decimal",
-        step: "0.01",
-      };
-    case "multibuy":
-      return {
-        title: product.name,
-        label: "How many items?",
-        inputMode: "numeric",
-        step: "1",
-      };
-    default:
-      return {
-        title: product.name,
-        label: "Quantity",
-        inputMode: "numeric",
-        step: "1",
-      };
-  }
+export function isQuantityPrompt(product: Product): boolean {
+  return product.pricingType === "multibuy";
 }
 
 function roundMoney(value: number): number {

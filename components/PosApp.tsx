@@ -6,6 +6,7 @@ import { AdhocModal } from "@/components/AdhocModal";
 import { AmountModal } from "@/components/AmountModal";
 import { OrderPanel } from "@/components/OrderPanel";
 import { ProductGrid } from "@/components/ProductGrid";
+import { ProductSearch } from "@/components/ProductSearch";
 import { calculateLineTotal, orderLineDetail } from "@/lib/pricing";
 import { useProducts } from "@/lib/useProducts";
 import {
@@ -36,14 +37,17 @@ export function PosApp() {
   const [amountProduct, setAmountProduct] = useState<Product | null>(null);
   const [adhocOpen, setAdhocOpen] = useState(false);
 
-  const categoryProducts = useMemo(
+  const sortedProducts = useMemo(
     () =>
-      products
-        .filter((p) => p.category === category)
-        .sort((a, b) =>
-          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
-        ),
-    [products, category]
+      [...products].sort((a, b) =>
+        a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      ),
+    [products]
+  );
+
+  const categoryProducts = useMemo(
+    () => sortedProducts.filter((p) => p.category === category),
+    [sortedProducts, category]
   );
 
   const total = useMemo(
@@ -59,7 +63,6 @@ export function PosApp() {
         ...prev,
         { id: lineId(), name, detail, lineTotal },
       ]);
-      setOrderExpanded(true);
     },
     []
   );
@@ -114,6 +117,11 @@ export function PosApp() {
             Admin
           </Link>
         </div>
+
+        <ProductSearch
+          products={sortedProducts}
+          onSelect={handleProductSelect}
+        />
 
         <div className="mt-3 grid grid-cols-3 gap-2">
           {CATEGORIES.map((cat) => {
